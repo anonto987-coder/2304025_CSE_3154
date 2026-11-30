@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RUET Hall Application Form</title>
+</head>
+<body>
+
+    <center>
+        <h2>RAJSHAHI UNIVERSITY OF ENGINEERING & TECHNOLOGY</h2>
+        <h3>Rajshahi, Bangladesh</h3>
+        <h2><u>Hall Application Form</u></h2>
+    </center>
+
+    <!--
+    GET method is used as required by the assignment.
+    A real hall application should use POST because GET exposes
+    personal information in the URL and cannot upload files properly.
+    -->
+
+    <form action="application-confirm.html" method="get">
+
+        <!-- A. Applicant Details -->
+
+        <fieldset>
+            <legend align="center"><b>Applicant Details</b></legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <br><br>
+
+            <label for="roll">Roll Number:</label>
+            <input type="text" id="roll" name="roll"
+                   pattern="[0-9]{7}"
+                   title="Enter exactly 7 digits" required>
+
+            <br><br>
+
+            <label for="department">Department:</label>
+
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option>Architecture (ARCH)</option>
+                <option>Building Engineering & Construction Management (BECM)</option>
+                <option>Ceramic & Metallurgical Engineering (CME)</option>
+                <option>Chemical Engineering (ChE)</option>
+                <option>Chemistry (CHEM)</option>
+                <option>Civil Engineering (CE)</option>
+                <option>Computer Science & Engineering (CSE)</option>
+                <option>Electrical & Computer Engineering (ECE)</option>
+                <option>Electrical & Electronic Engineering (EEE)</option>
+                <option>Electronics & Telecommunication Engineering (ETE)</option>
+                <option>Humanities (HUM)</option>
+                <option>Industrial & Production Engineering (IPE)</option>
+                <option>Materials Science & Engineering (MSE)</option>
+                <option>Mathematics (MATH)</option>
+                <option>Mechanical Engineering (ME)</option>
+                <option>Mechatronics Engineering (MTE)</option>
+                <option>Physics (PHY)</option>
+                <option>Urban & Regional Planning (URP)</option>
+            </select>
+
+            <br><br>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob"
+                   min="1950-01-01"
+                   max="2010-12-31" required>
+
+            <br><br>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel" id="mobile" name="mobile"
+                   pattern="01[3-9][0-9]{8}"
+                   title="Enter a valid 11-digit mobile number"
+                   required>
+
+            <br><br>
+
+            <label for="photo">Upload Photo:</label>
+            <input type="file" id="photo" name="photo"
+                   accept=".jpg,.jpeg,.png" required>
+
+        </fieldset>
+
+        <br>
+
+        <!-- B. Permanent Address -->
+
+        <fieldset>
+            <legend align="center"><b>Permanent Address</b></legend>
+
+            <label for="division">Division:</label>
+
+            <select id="division" name="division" required>
+                <option value="">Select Division</option>
+                <option>Dhaka</option>
+                <option>Chattogram</option>
+                <option>Rajshahi</option>
+                <option>Khulna</option>
+                <option>Barishal</option>
+                <option>Sylhet</option>
+                <option>Rangpur</option>
+                <option>Mymensingh</option>
+            </select>
+
+            <br><br>
+
+            <label for="address">Permanent Address:</label>
+            <br>
+
+            <textarea id="address" name="address"
+                      rows="4" cols="50"
+                      maxlength="250" required></textarea>
+
+            <br><br>
+
+            <label for="distance">Distance from RUET (km):</label>
+            <input type="number" id="distance" name="distance"
+                   min="0" max="1000" required>
+
+        </fieldset>
+
+        <br>
+
+        <!-- C. Academic Results -->
+
+        
+<!-- C. Academic Information -->
+
+<fieldset>
+    <legend align="center"><b>Academic Information</b></legend>
+
+    <label for="session">Academic Session:</label>
+    <input type="text" id="session" name="session"
+           placeholder="Example: 2023-2024" required>
+
+    <br><br>
+
+    <label for="year">Current Academic Year:</label>
+    <select id="year" name="year" required>
+        <option value="">Select Year</option>
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="4th Year">4th Year</option>
+    </select>
+
+
+
+    <br><br>
+
+    <label for="term">Semester Type:</label>
+    <select id="term" name="term" required>
+        <option value="">Select Term</option>
+        <option value="Odd">Odd</option>
+        <option value="Even">Even</option>
+    </select>
+
+    <br><br>
+
+    <label for="registration">Registration Number:</label>
+    <input type="text" id="registration" name="registration"
+           required>
+
+    <br><br>
+
+    
+
+    <label for="cgpa">Current CGPA:</label>
+    <input type="number" id="cgpa" name="cgpa"
+           min="0" max="4" step="0.01" required>
+
+    <br><br>
+
+    <label for="backlog">Backlog Course (if any):</label>
+    <br>
+    <textarea id="backlog" name="backlog"
+              rows="3" cols="50"
+              placeholder="Enter backlog course codes"></textarea>
+
+</fieldset>
+
+        <br>
+
+        <!-- D. Hall Preference -->
+
+        <fieldset>
+            <legend align="center"><b>Hall Preference</b></legend>
+
+            <p><b>Preferred Hall:</b></p>
+
+            <input type="radio" id="hall1" name="hall"
+                   value="Shahid Lt. Selim Hall" required>
+            <label for="hall1">Shahid Lt. Selim Hall</label>
+            <br>
+
+            <input type="radio" id="hall2" name="hall"
+                   value="Shahid Shahidul Islam Hall">
+            <label for="hall2">Shahid Shahidul Islam Hall</label>
+            <br>
+
+            <input type="radio" id="hall3" name="hall"
+                   value="Shahid Abdul Hamid Hall">
+            <label for="hall3">Shahid Abdul Hamid Hall</label>
+            <br>
+
+            <input type="radio" id="hall4" name="hall"
+                   value="Tin Shed Hall Extension">
+            <label for="hall4">Tin Shed Hall (Extension)</label>
+            <br>
+
+            <input type="radio" id="hall5" name="hall"
+                   value="Sher-e-Bangla A K Fazlul Huq Hall">
+            <label for="hall5">Sher-e-Bangla A K Fazlul Huq Hall</label>
+            <br>
+
+            <input type="radio" id="hall6" name="hall"
+                   value="Shahid President Ziaur Rahman Hall">
+            <label for="hall6">Shahid President Ziaur Rahman Hall</label>
+            <br>
+
+            <input type="radio" id="hall7" name="hall"
+                   value="Bangabandhu Sheikh Mujibur Rahman Hall">
+            <label for="hall7">Bangabandhu Sheikh Mujibur Rahman Hall</label>
+            <br>
+
+            <input type="radio" id="hall8" name="hall"
+                   value="Male Hall 1">
+            <label for="hall8">Male Hall-1</label>
+            <br>
+
+            <input type="radio" id="hall9" name="hall"
+                   value="Male Hall 2">
+            <label for="hall9">Male Hall-2</label>
+            <br>
+
+            <input type="radio" id="hall10" name="hall"
+                   value="Male Hall 3">
+            <label for="hall10">Male Hall-3</label>
+            <br>
+
+            <input type="radio" id="hall11" name="hall"
+                   value="Female Male Hall 1">
+            <label for="hall11">Female Male Hall-1</label>
+            <br>
+
+            <input type="radio" id="hall12" name="hall"
+                   value="Female Male Hall 2">
+            <label for="hall12">Female Male Hall-2</label>
+
+            <p><b>Facilities Needed:</b></p>
+
+            <input type="checkbox" id="wifi" name="facilities"
+                   value="WiFi">
+            <label for="wifi">WiFi</label>
+            <br>
+
+            <input type="checkbox" id="reading" name="facilities"
+                   value="Reading Room">
+            <label for="reading">Reading Room</label>
+            <br>
+
+            <input type="checkbox" id="laundry" name="facilities"
+                   value="Laundry">
+            <label for="laundry">Laundry</label>
+            <br>
+
+            <input type="checkbox" id="canteen" name="facilities"
+                   value="Canteen">
+            <label for="canteen">Canteen</label>
+
+            <br><br>
+
+            <label for="movein">Preferred Move-in Date:</label>
+            <input type="date" id="movein" name="movein" required>
+
+            <br><br>
+
+            <label for="reason">Reason for Applying:</label>
+            <br>
+
+            <textarea id="reason" name="reason"
+                      rows="5" cols="50"
+                      minlength="20" required></textarea>
+
+        </fieldset>
+
+        <br>
+
+        <!-- Hidden Input -->
+
+        <input type="hidden" name="form_version" value="1.0">
+
+        <!-- Declaration -->
+
+        <input type="checkbox" id="declaration"
+               name="declaration" value="accepted" required>
+
+        <label for="declaration">
+            I declare that all information provided is true and correct.
+        </label>
+
+        <br><br>
+
+        <!-- Submit and Clear Buttons -->
+
+        <input type="submit" value="Submit Application">
+
+        <input type="reset" value="Clear Form">
+
+    </form>
+
+</body>
+</html>
